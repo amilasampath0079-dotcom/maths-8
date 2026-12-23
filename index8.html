@@ -1,0 +1,861 @@
+```html
+<!DOCTYPE html>
+<html lang="si">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>8 ශ්‍රේණිය ගණිතය - සංඛ්‍යා රටා වික්‍රමය! | අමිල සම්පත්</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Font: Noto Sans Sinhala -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans Sinhala', sans-serif;
+            background: linear-gradient(180deg, #38bdf8 0%, #7dd3fc 38%, #fef08a 82%, #5eead4 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+            color: #0f172a;
+        }
+
+        /* Floating Cartoon Sky Elements */
+        .sky-layer {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .cloud {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.88);
+            border-radius: 999px;
+            filter: drop-shadow(0 6px 0 rgba(14, 116, 144, 0.14));
+            animation: driftCloud linear infinite;
+        }
+
+        .cloud::before, .cloud::after {
+            content: '';
+            position: absolute;
+            background: rgba(255, 255, 255, 0.92);
+            border-radius: 50%;
+        }
+
+        .cloud-1 { width: 150px; height: 48px; top: 8%; left: -180px; animation-duration: 38s; }
+        .cloud-1::before { width: 70px; height: 70px; top: -32px; left: 20px; }
+        .cloud-1::after { width: 55px; height: 55px; top: -22px; left: 74px; }
+
+        .cloud-2 { width: 190px; height: 56px; top: 24%; left: -240px; animation-duration: 52s; animation-delay: -16s; opacity: 0.78; }
+        .cloud-2::before { width: 84px; height: 84px; top: -40px; left: 30px; }
+        .cloud-2::after { width: 68px; height: 68px; top: -28px; left: 96px; }
+
+        .cloud-3 { width: 130px; height: 40px; top: 58%; left: -160px; animation-duration: 44s; animation-delay: -26s; opacity: 0.65; }
+        .cloud-3::before { width: 58px; height: 58px; top: -26px; left: 18px; }
+        .cloud-3::after { width: 46px; height: 46px; top: -18px; left: 62px; }
+
+        @keyframes driftCloud {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(calc(100vw + 320px)); }
+        }
+
+        .star-symbol {
+            position: absolute;
+            font-weight: 900;
+            color: rgba(255, 255, 255, 0.85);
+            text-shadow: 0 2px 0 rgba(2, 132, 199, 0.25);
+            animation: twinkleFloat 3.4s ease-in-out infinite;
+        }
+
+        @keyframes twinkleFloat {
+            0%, 100% { transform: translateY(0) scale(1) rotate(0deg); opacity: 0.75; }
+            50% { transform: translateY(-10px) scale(1.2) rotate(12deg); opacity: 1; }
+        }
+
+        /* Chunky 3D Cartoon Cards & Buttons */
+        .cartoon-card {
+            background: #ffffff;
+            border: 4px solid #0f172a;
+            border-radius: 28px;
+            box-shadow: 0 10px 0 #0f172a, 0 18px 32px rgba(15, 23, 42, 0.22);
+        }
+
+        .cartoon-btn {
+            border: 3.5px solid #0f172a;
+            border-radius: 20px;
+            box-shadow: 0 6px 0 #0f172a;
+            transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease;
+        }
+
+        .cartoon-btn:hover:not(:disabled) {
+            filter: brightness(1.04);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 0 #0f172a;
+        }
+
+        .cartoon-btn:active:not(:disabled) {
+            transform: translateY(5px);
+            box-shadow: 0 1px 0 #0f172a;
+        }
+
+        /* Bouncy Mascot */
+        @keyframes mascotBounce {
+            0%, 100% { transform: translateY(0) rotate(-2deg); }
+            50% { transform: translateY(-12px) rotate(2deg); }
+        }
+        .mascot-bounce {
+            animation: mascotBounce 2.2s ease-in-out infinite;
+        }
+
+        /* Wrong Answer Wobble */
+        @keyframes cartoonWobble {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-10px) rotate(-2deg); }
+            40% { transform: translateX(10px) rotate(2deg); }
+            60% { transform: translateX(-7px) rotate(-1deg); }
+            80% { transform: translateX(7px) rotate(1deg); }
+        }
+        .wobble {
+            animation: cartoonWobble 0.48s ease-in-out;
+        }
+
+        /* Correct Answer Pop */
+        @keyframes cartoonPop {
+            0% { transform: scale(0.92); }
+            55% { transform: scale(1.06); }
+            100% { transform: scale(1); }
+        }
+        .pop-in {
+            animation: cartoonPop 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* Confetti Burst Layer */
+        #confetti-layer {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 60;
+            overflow: hidden;
+        }
+
+        .confetti-piece {
+            position: absolute;
+            top: -24px;
+            border: 2px solid #0f172a;
+            border-radius: 4px;
+            animation: confettiFall linear forwards;
+        }
+
+        @keyframes confettiFall {
+            0% { transform: translateY(0) rotate(0deg) scale(1); opacity: 1; }
+            100% { transform: translateY(105vh) rotate(720deg) scale(0.8); opacity: 0; }
+        }
+
+        /* Speech Bubble Tail */
+        .speech-bubble {
+            position: relative;
+            background: #fffbeb;
+            border: 3.5px solid #0f172a;
+            border-radius: 22px;
+            box-shadow: 0 6px 0 #0f172a;
+        }
+
+        /* Royal Golden Certificate */
+        .certificate-frame {
+            background: linear-gradient(135deg, #fffdf5 0%, #fef3c7 48%, #fde68a 100%);
+            border: 10px solid #0f172a;
+            outline: 6px solid #eab308;
+            border-radius: 24px;
+            box-shadow: 0 14px 0 #0f172a, 0 24px 45px rgba(0, 0, 0, 0.3);
+        }
+
+        .certificate-inner-border {
+            border: 3px dashed #b45309;
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.72);
+        }
+
+        /* Circular Red Wax Seal */
+        .wax-seal {
+            background: radial-gradient(circle at 30% 30%, #fb7185, #e11d48 52%, #881337 100%);
+            border: 4px dashed #ffe4e6;
+            box-shadow: 0 6px 0 #4c0519, inset 0 3px 6px rgba(255, 255, 255, 0.45);
+        }
+
+        /* Print Styles */
+        @media print {
+            body {
+                background: #ffffff !important;
+                padding: 0 !important;
+            }
+            .no-print, .sky-layer, #confetti-layer {
+                display: none !important;
+            }
+            #results-screen {
+                display: block !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+            .certificate-frame {
+                box-shadow: none !important;
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body class="p-3 sm:p-6 md:p-8 flex flex-col items-center">
+
+    <!-- Floating Cartoon Sky Background -->
+    <div class="sky-layer" aria-hidden="true">
+        <div class="cloud cloud-1"></div>
+        <div class="cloud cloud-2"></div>
+        <div class="cloud cloud-3"></div>
+        <span class="star-symbol text-2xl" style="top: 12%; left: 18%; animation-delay: 0s;">✦</span>
+        <span class="star-symbol text-xl" style="top: 22%; right: 14%; animation-delay: 0.9s;">+</span>
+        <span class="star-symbol text-2xl" style="top: 68%; left: 9%; animation-delay: 1.6s;">×</span>
+        <span class="star-symbol text-3xl" style="top: 76%; right: 12%; animation-delay: 2.2s;">✦</span>
+        <span class="star-symbol text-xl" style="top: 42%; right: 7%; animation-delay: 1.2s;">÷</span>
+    </div>
+
+    <!-- Confetti Burst Layer -->
+    <div id="confetti-layer"></div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="no-print fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-3 rounded-2xl bg-amber-300 text-slate-950 font-black text-sm border-3 border-slate-950 shadow-[0_5px_0_#0f172a]"></div>
+
+    <main class="relative z-10 w-full max-w-4xl mx-auto space-y-5">
+
+        <!-- 1. Cheerful 3D Cartoon Header -->
+        <header class="no-print cartoon-card p-4 sm:p-6 bg-gradient-to-r from-amber-300 via-yellow-200 to-cyan-200">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+                <div class="text-center md:text-left space-y-1">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-rose-500 text-white font-extrabold text-xs border-2 border-slate-950 shadow-[0_3px_0_#0f172a]">
+                        🎮 3D කාටූන් වික්‍රමය
+                    </span>
+                    <h1 class="text-2xl sm:text-3xl md:text-4xl font-black text-slate-950 leading-tight pt-1">
+                        8 ශ්‍රේණිය ගණිතය - සංඛ්‍යා රටා වික්‍රමය!
+                    </h1>
+                    <p class="text-slate-800 font-extrabold text-xs sm:text-sm">
+                        ප්‍රශ්න 20 • ලකුණු 100 | අමිල සම්පත් ගුරුතුමා
+                    </p>
+                </div>
+
+                <!-- Sound Toggle + Teacher Badge Slot -->
+                <div class="flex flex-wrap items-center justify-center gap-3 shrink-0">
+                    <button
+                        id="sound-toggle-btn"
+                        type="button"
+                        class="cartoon-btn px-4 py-2.5 bg-purple-500 text-white font-black text-xs sm:text-sm flex items-center gap-2 cursor-pointer"
+                    >
+                        <span id="sound-icon">🔊</span>
+                        <span id="sound-text">ශබ්දය ON</span>
+                    </button>
+
+                    <!-- Teacher Cartoon Badge / Permanent Upload Slot -->
+                    <div class="flex items-center gap-2.5 bg-white border-3 border-slate-950 rounded-2xl px-3 py-2 shadow-[0_4px_0_#0f172a]">
+                        <div class="teacher-photo-slot w-12 h-12 rounded-full overflow-hidden border-2 border-slate-950 bg-amber-300 flex items-center justify-center shrink-0">
+                            <span class="text-2xl">👨‍🏫</span>
+                        </div>
+                        <div class="text-left leading-tight">
+                            <div class="text-xs font-black text-slate-950">අමිල සම්පත්</div>
+                            <label class="cursor-pointer text-[11px] font-extrabold text-sky-700 hover:underline block">
+                                📷 ඡායාරූපය සුරකින්න
+                                <input type="file" id="teacher-upload-input" accept="image/*" class="hidden">
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- 2. Start Screen -->
+        <section id="start-screen" class="cartoon-card p-6 sm:p-10 text-center space-y-6 pop-in">
+            <!-- Bouncy Mascot / Abacus SVG -->
+            <div class="mascot-bounce w-36 h-36 mx-auto flex items-center justify-center">
+                <svg viewBox="0 0 180 180" class="w-full h-full drop-shadow-[0_8px_0_#0f172a]">
+                    <!-- Frame -->
+                    <rect x="22" y="28" width="136" height="124" rx="22" fill="#fb923c" stroke="#0f172a" stroke-width="6"/>
+                    <rect x="34" y="40" width="112" height="100" rx="14" fill="#fef9c3" stroke="#0f172a" stroke-width="4"/>
+                    <!-- Rods -->
+                    <line x1="44" y1="68" x2="136" y2="68" stroke="#0f172a" stroke-width="5" stroke-linecap="round"/>
+                    <line x1="44" y1="94" x2="136" y2="94" stroke="#0f172a" stroke-width="5" stroke-linecap="round"/>
+                    <line x1="44" y1="120" x2="136" y2="120" stroke="#0f172a" stroke-width="5" stroke-linecap="round"/>
+                    <!-- Beads -->
+                    <rect x="54" y="57" width="22" height="22" rx="9" fill="#ef4444" stroke="#0f172a" stroke-width="3.5"/>
+                    <rect x="82" y="57" width="22" height="22" rx="9" fill="#ef4444" stroke="#0f172a" stroke-width="3.5"/>
+                    <rect x="64" y="83" width="22" height="22" rx="9" fill="#22c55e" stroke="#0f172a" stroke-width="3.5"/>
+                    <rect x="104" y="83" width="22" height="22" rx="9" fill="#22c55e" stroke="#0f172a" stroke-width="3.5"/>
+                    <rect x="52" y="109" width="22" height="22" rx="9" fill="#3b82f6" stroke="#0f172a" stroke-width="3.5"/>
+                    <rect x="88" y="109" width="22" height="22" rx="9" fill="#a855f7" stroke="#0f172a" stroke-width="3.5"/>
+                    <!-- Cute Eyes -->
+                    <circle cx="68" cy="18" r="12" fill="#ffffff" stroke="#0f172a" stroke-width="4"/>
+                    <circle cx="112" cy="18" r="12" fill="#ffffff" stroke="#0f172a" stroke-width="4"/>
+                    <circle cx="70" cy="18" r="5" fill="#0f172a"/>
+                    <circle cx="114" cy="18" r="5" fill="#0f172a"/>
+                </svg>
+            </div>
+
+            <div class="space-y-2">
+                <h2 class="text-2xl sm:text-3xl font-black text-slate-950">සංඛ්‍යා රටා ලෝකයට සාදරයෙන් පිළිගනිමු!</h2>
+                <p class="text-slate-600 font-bold text-sm sm:text-base max-w-xl mx-auto">
+                    ඔත්තේ සංඛ්‍යා (2n - 1), ඉරට්ටේ සංඛ්‍යා (2n) සහ සමචතුරස්‍ර සංඛ්‍යා (n × n) විසඳා රන්වන් සහතිකය දිනාගන්න!
+                </p>
+            </div>
+
+            <!-- Game Rules Badge -->
+            <div class="inline-flex flex-wrap items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-amber-200 border-3 border-slate-950 shadow-[0_5px_0_#0f172a] font-black text-slate-950 text-sm sm:text-base">
+                <span>🏆</span>
+                <span>ප්‍රශ්න 20 • එකකට ලකුණු 5 = මුළු ලකුණු 100</span>
+            </div>
+
+            <!-- Student Name Input -->
+            <div class="max-w-md mx-auto space-y-4">
+                <div class="text-left">
+                    <label for="student-name-input" class="block font-black text-slate-950 text-sm mb-1.5">
+                        ශිෂ්‍යයාගේ නම ඇතුළත් කරන්න:
+                    </label>
+                    <input
+                        type="text"
+                        id="student-name-input"
+                        placeholder="උදා: නෙත්මි රත්නායක"
+                        class="w-full px-4 py-3.5 rounded-2xl border-3.5 border-slate-950 bg-sky-50 font-extrabold text-slate-950 text-base focus:outline-none focus:bg-yellow-100 transition"
+                    >
+                    <p id="name-error" class="hidden text-rose-600 font-black text-xs mt-1.5">
+                        කරුණාකර ක්‍රීඩාව ආරම්භ කිරීමට පෙර ඔබේ නම ඇතුළත් කරන්න!
+                    </p>
+                </div>
+
+                <!-- Big Chunky Green 3D Button -->
+                <button
+                    id="start-game-btn"
+                    type="button"
+                    class="cartoon-btn w-full py-4 px-6 bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-black text-xl cursor-pointer"
+                >
+                    ක්‍රීඩාව ආරම්භ කරන්න!
+                </button>
+            </div>
+        </section>
+
+        <!-- 3. Gameplay Screen -->
+        <section id="game-screen" class="hidden space-y-5">
+            <!-- HUD Bar -->
+            <div class="cartoon-card p-4 bg-white space-y-2.5">
+                <div class="flex flex-wrap items-center justify-between gap-2 font-black text-xs sm:text-sm">
+                    <span class="px-3 py-1 rounded-xl bg-sky-100 border-2 border-slate-950 text-slate-950">
+                        👤 <span id="hud-student-name"></span>
+                    </span>
+                    <span class="px-3 py-1 rounded-xl bg-purple-100 border-2 border-slate-950 text-purple-950">
+                        ප්‍රශ්නය: <span id="hud-q-count">1 / 20</span>
+                    </span>
+                    <span class="px-3 py-1 rounded-xl bg-amber-300 border-2 border-slate-950 text-slate-950">
+                        ⭐ ලකුණු: <span id="hud-score">0</span> / 100
+                    </span>
+                </div>
+                <div class="w-full h-4 bg-slate-200 border-3 border-slate-950 rounded-full overflow-hidden">
+                    <div id="hud-progress" class="h-full bg-gradient-to-r from-emerald-400 via-yellow-300 to-orange-400 transition-all duration-500" style="width: 5%;"></div>
+                </div>
+            </div>
+
+            <!-- Question Card -->
+            <div id="question-box" class="cartoon-card p-5 sm:p-8 space-y-6 pop-in">
+                <div class="text-center space-y-2">
+                    <span id="q-category-badge" class="inline-block px-4 py-1 rounded-full bg-cyan-200 border-2 border-slate-950 text-slate-950 font-black text-xs sm:text-sm">
+                        ඔත්තේ සංඛ්‍යාව (2n - 1)
+                    </span>
+                    <h2 id="q-prompt" class="text-xl sm:text-2xl md:text-3xl font-black text-slate-950 pt-1 leading-snug">
+                        8 වන ඔත්තේ සංඛ්‍යාව කුමක්ද?
+                    </h2>
+                </div>
+
+                <!-- 4 MCQ Options -->
+                <div id="options-container" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <!-- Rendered dynamically -->
+                </div>
+
+                <!-- Correct Feedback Banner -->
+                <div id="correct-banner" class="hidden pop-in rounded-2xl bg-emerald-300 border-3.5 border-slate-950 p-4 text-center shadow-[0_6px_0_#0f172a]">
+                    <p class="font-black text-slate-950 text-lg sm:text-xl">
+                        🎉 සුපිරි! නිවැරදි පිළිතුරක්! (+ලකුණු 5)
+                    </p>
+                </div>
+
+                <!-- Animated Speech-Bubble Explanation Card (Wrong Answer) -->
+                <div id="wrong-bubble-box" class="hidden flex flex-col sm:flex-row items-center sm:items-start gap-4 pt-1">
+                    <div class="mascot-bounce w-20 h-20 rounded-full border-3.5 border-slate-950 bg-amber-300 shadow-[0_5px_0_#0f172a] overflow-hidden flex items-center justify-center shrink-0">
+                        <div class="teacher-photo-slot w-full h-full flex items-center justify-center text-4xl">👨‍🏫</div>
+                    </div>
+                    <div class="speech-bubble p-4 sm:p-5 flex-1 w-full space-y-1.5">
+                        <p class="font-black text-rose-600 text-sm sm:text-base">
+                            අමිල සම්පත් ගුරුතුමා කියනවා:
+                        </p>
+                        <p id="wrong-formula-text" class="font-extrabold text-slate-950 text-sm sm:text-base leading-relaxed"></p>
+                        <p class="font-black text-emerald-700 text-sm">
+                            නිවැරදි පිළිතුර: <span id="wrong-correct-val" class="underline text-base"></span>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Next Question Button -->
+                <button
+                    id="next-question-btn"
+                    type="button"
+                    class="cartoon-btn hidden w-full py-4 px-6 bg-sky-400 hover:bg-sky-300 text-slate-950 font-black text-lg sm:text-xl cursor-pointer"
+                >
+                    ඊළඟ ප්‍රශ්නය ➡️
+                </button>
+            </div>
+        </section>
+
+        <!-- 4. Results & Royal Golden Certificate Screen -->
+        <section id="results-screen" class="hidden space-y-6 pop-in">
+            <div class="certificate-frame p-3 sm:p-6">
+                <div class="certificate-inner-border p-5 sm:p-9 text-center space-y-5">
+
+                    <div class="space-y-1">
+                        <div class="text-4xl sm:text-5xl">👑</div>
+                        <p class="text-xs sm:text-sm font-black tracking-widest uppercase text-amber-800">
+                            රාජකීය රන්වන් සහතික පත්‍රය
+                        </p>
+                        <h2 class="text-2xl sm:text-4xl font-black text-slate-950">
+                            8 ශ්‍රේණිය ගණිතය - සංඛ්‍යා රටා
+                        </h2>
+                        <div class="w-40 h-1.5 mx-auto bg-amber-500 border border-slate-950 rounded-full mt-2"></div>
+                    </div>
+
+                    <div class="space-y-2">
+                        <p class="text-sm sm:text-base font-bold text-slate-700">මෙම සහතික පත්‍රය පිරිනමනු ලබන්නේ,</p>
+                        <h3 id="cert-student-name" class="text-3xl sm:text-4xl font-black text-indigo-950 border-b-4 border-amber-500 inline-block px-6 pb-1">
+                            ශිෂ්‍යයාගේ නම
+                        </h3>
+                        <p class="text-sm sm:text-base font-bold text-slate-700 max-w-xl mx-auto pt-2">
+                            සංඛ්‍යා රටා වික්‍රමය Online ප්‍රශ්න පත්‍රය සාර්ථකව නිම කර ලබාගත් විශිෂ්ට ප්‍රතිඵලය වෙනුවෙනි.
+                        </p>
+                    </div>
+
+                    <!-- Score, Percentage & BOLD RED Grade -->
+                    <div class="flex flex-wrap items-center justify-center gap-4 py-2">
+                        <div class="bg-white border-3 border-slate-950 rounded-2xl px-5 py-3 shadow-[0_5px_0_#0f172a] min-w-[120px]">
+                            <span class="block text-xs font-extrabold text-slate-600">ලකුණු</span>
+                            <span id="cert-score" class="block text-2xl sm:text-3xl font-black text-slate-950">0 / 100</span>
+                        </div>
+                        <div class="bg-white border-3 border-slate-950 rounded-2xl px-5 py-3 shadow-[0_5px_0_#0f172a] min-w-[120px]">
+                            <span class="block text-xs font-extrabold text-slate-600">ප්‍රතිශතය</span>
+                            <span id="cert-pct" class="block text-2xl sm:text-3xl font-black text-slate-950">0%</span>
+                        </div>
+                        <div class="bg-white border-4 border-rose-600 rounded-2xl px-6 py-2 shadow-[0_5px_0_#9f1239] min-w-[120px]">
+                            <span class="block text-xs font-black text-rose-700">ශ්‍රේණිය</span>
+                            <span id="cert-grade" class="block text-4xl sm:text-5xl font-black text-rose-600 leading-none mt-1">A</span>
+                        </div>
+                    </div>
+
+                    <!-- Date, Wax Seal & Teacher Signature -->
+                    <div class="flex flex-col sm:flex-row items-center justify-between gap-6 pt-5 border-t-2 border-amber-700/30">
+                        <div class="text-center sm:text-left">
+                            <p class="text-xs font-bold text-slate-600">දිනය:</p>
+                            <p id="cert-date" class="text-sm font-black text-slate-950"></p>
+                        </div>
+
+                        <div class="wax-seal w-24 h-24 sm:w-28 sm:h-28 rounded-full flex flex-col items-center justify-center text-white -rotate-6 select-none">
+                            <span class="text-[9px] font-extrabold tracking-wider text-rose-100">★ මුද්‍රාව ★</span>
+                            <span class="text-sm sm:text-base font-black leading-tight text-center">අමිල<br>සම්පත්</span>
+                        </div>
+
+                        <div class="text-center sm:text-right">
+                            <p class="text-base font-black text-slate-950">අමිල සම්පත්</p>
+                            <p class="text-xs font-bold text-slate-700">ගණිත දේශක • 071-8381690</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="no-print cartoon-card p-5 sm:p-6 bg-white space-y-4">
+                <h3 class="text-center font-black text-slate-950 text-base sm:text-lg">
+                    ප්‍රතිඵල ගුරුතුමාට යවන්න හෝ සහතිකය සුරකින්න
+                </h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <button
+                        id="whatsapp-share-btn"
+                        type="button"
+                        class="cartoon-btn py-3.5 px-5 bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-black text-sm sm:text-base cursor-pointer"
+                    >
+                        📲 WhatsApp (0718381690) වෙත යවන්න
+                    </button>
+                    <button
+                        id="copy-msg-btn"
+                        type="button"
+                        class="cartoon-btn py-3.5 px-5 bg-amber-300 hover:bg-amber-200 text-slate-950 font-black text-sm sm:text-base cursor-pointer"
+                    >
+                        📋 පණිවිඩය Copy කරන්න
+                    </button>
+                    <button
+                        id="print-cert-btn"
+                        type="button"
+                        class="cartoon-btn py-3.5 px-5 bg-sky-400 hover:bg-sky-300 text-slate-950 font-black text-sm sm:text-base cursor-pointer"
+                    >
+                        🖨️ Print / Save PDF
+                    </button>
+                    <button
+                        id="play-again-btn"
+                        type="button"
+                        class="cartoon-btn py-3.5 px-5 bg-purple-400 hover:bg-purple-300 text-slate-950 font-black text-sm sm:text-base cursor-pointer"
+                    >
+                        🔄 නැවත ක්‍රීඩා කරන්න
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        const TEACHER_STORAGE_KEY = "amila_sampath_grade8_teacher_photo";
+        const TEACHER_PHONE = "94718381690";
+
+        // Exact 20 Questions (5 Marks Each = 100 Marks Total)
+        const questions = [
+            // Odd number (2n - 1)
+            { category: "ඔත්තේ සංඛ්‍යාව (2n - 1)", prompt: "8 වන ඔත්තේ සංඛ්‍යාව කුමක්ද?", answer: 15, options: [15, 16, 17, 13], formula: "2n - 1 = 2(8) - 1 = 16 - 1 = 15" },
+            { category: "ඔත්තේ සංඛ්‍යාව (2n - 1)", prompt: "12 වන ඔත්තේ සංඛ්‍යාව කුමක්ද?", answer: 23, options: [23, 24, 25, 21], formula: "2n - 1 = 2(12) - 1 = 24 - 1 = 23" },
+            { category: "ඔත්තේ සංඛ්‍යාව (2n - 1)", prompt: "25 වන ඔත්තේ සංඛ්‍යාව කුමක්ද?", answer: 49, options: [49, 50, 51, 47], formula: "2n - 1 = 2(25) - 1 = 50 - 1 = 49" },
+            { category: "ඔත්තේ සංඛ්‍යාව (2n - 1)", prompt: "50 වන ඔත්තේ සංඛ්‍යාව කුමක්ද?", answer: 99, options: [99, 100, 101, 97], formula: "2n - 1 = 2(50) - 1 = 100 - 1 = 99" },
+
+            // Position of odd number
+            { category: "ඔත්තේ සංඛ්‍යාවේ ස්ථානය", prompt: "19 යනු කීවන ඔත්තේ සංඛ්‍යාවද?", answer: 10, options: [10, 9, 11, 20], formula: "2n - 1 = 19 ⇒ 2n = 20 ⇒ n = 10 (10 වන පදය)" },
+            { category: "ඔත්තේ සංඛ්‍යාවේ ස්ථානය", prompt: "35 යනු කීවන ඔත්තේ සංඛ්‍යාවද?", answer: 18, options: [18, 17, 19, 36], formula: "2n - 1 = 35 ⇒ 2n = 36 ⇒ n = 18 (18 වන පදය)" },
+            { category: "ඔත්තේ සංඛ්‍යාවේ ස්ථානය", prompt: "61 යනු කීවන ඔත්තේ සංඛ්‍යාවද?", answer: 31, options: [31, 30, 32, 62], formula: "2n - 1 = 61 ⇒ 2n = 62 ⇒ n = 31 (31 වන පදය)" },
+            { category: "ඔත්තේ සංඛ්‍යාවේ ස්ථානය", prompt: "95 යනු කීවන ඔත්තේ සංඛ්‍යාවද?", answer: 48, options: [48, 47, 49, 96], formula: "2n - 1 = 95 ⇒ 2n = 96 ⇒ n = 48 (48 වන පදය)" },
+
+            // Even number (2n)
+            { category: "ඉරට්ටේ සංඛ්‍යාව (2n)", prompt: "7 වන ඉරට්ටේ සංඛ්‍යාව කුමක්ද?", answer: 14, options: [14, 13, 15, 16], formula: "2n = 2(7) = 14" },
+            { category: "ඉරට්ටේ සංඛ්‍යාව (2n)", prompt: "15 වන ඉරට්ටේ සංඛ්‍යාව කුමක්ද?", answer: 30, options: [30, 29, 31, 28], formula: "2n = 2(15) = 30" },
+            { category: "ඉරට්ටේ සංඛ්‍යාව (2n)", prompt: "28 වන ඉරට්ටේ සංඛ්‍යාව කුමක්ද?", answer: 56, options: [56, 55, 57, 54], formula: "2n = 2(28) = 56" },
+            { category: "ඉරට්ටේ සංඛ්‍යාව (2n)", prompt: "45 වන ඉරට්ටේ සංඛ්‍යාව කුමක්ද?", answer: 90, options: [90, 89, 91, 88], formula: "2n = 2(45) = 90" },
+
+            // Position of even number
+            { category: "ඉරට්ටේ සංඛ්‍යාවේ ස්ථානය", prompt: "24 යනු කීවන ඉරට්ටේ සංඛ්‍යාවද?", answer: 12, options: [12, 11, 13, 24], formula: "2n = 24 ⇒ n = 24 ÷ 2 = 12 (12 වන පදය)" },
+            { category: "ඉරට්ටේ සංඛ්‍යාවේ ස්ථානය", prompt: "48 යනු කීවන ඉරට්ටේ සංඛ්‍යාවද?", answer: 24, options: [24, 23, 25, 48], formula: "2n = 48 ⇒ n = 48 ÷ 2 = 24 (24 වන පදය)" },
+            { category: "ඉරට්ටේ සංඛ්‍යාවේ ස්ථානය", prompt: "76 යනු කීවන ඉරට්ටේ සංඛ්‍යාවද?", answer: 38, options: [38, 37, 39, 76], formula: "2n = 76 ⇒ n = 76 ÷ 2 = 38 (38 වන පදය)" },
+            { category: "ඉරට්ටේ සංඛ්‍යාවේ ස්ථානය", prompt: "120 යනු කීවන ඉරට්ටේ සංඛ්‍යාවද?", answer: 60, options: [60, 59, 61, 120], formula: "2n = 120 ⇒ n = 120 ÷ 2 = 60 (60 වන පදය)" },
+
+            // Square number (n x n)
+            { category: "සමචතුරස්‍ර සංඛ්‍යාව (n × n)", prompt: "5 වන සමචතුරස්‍ර සංඛ්‍යාව කුමක්ද?", answer: 25, options: [25, 10, 20, 30], formula: "n × n = 5 × 5 = 25" },
+            { category: "සමචතුරස්‍ර සංඛ්‍යාව (n × n)", prompt: "8 වන සමචතුරස්‍ර සංඛ්‍යාව කුමක්ද?", answer: 64, options: [64, 16, 56, 72], formula: "n × n = 8 × 8 = 64" },
+            { category: "සමචතුරස්‍ර සංඛ්‍යාව (n × n)", prompt: "11 වන සමචතුරස්‍ර සංඛ්‍යාව කුමක්ද?", answer: 121, options: [121, 22, 110, 132], formula: "n × n = 11 × 11 = 121" },
+            { category: "සමචතුරස්‍ර සංඛ්‍යාව (n × n)", prompt: "15 වන සමචතුරස්‍ර සංඛ්‍යාව කුමක්ද?", answer: 225, options: [225, 30, 195, 255], formula: "n × n = 15 × 15 = 225" }
+        ];
+
+        // Game State
+        let currentIdx = 0;
+        let score = 0;
+        let studentName = "";
+        let soundOn = true;
+        let audioCtx = null;
+        let lastShareMessage = "";
+
+        // Toast Helper
+        function showToast(msg) {
+            const el = document.getElementById("toast");
+            el.textContent = msg;
+            el.classList.remove("hidden");
+            clearTimeout(el._timer);
+            el._timer = setTimeout(() => el.classList.add("hidden"), 3000);
+        }
+
+        // Apply Teacher Photo Permanently
+        function applyTeacherPhoto(dataUrl) {
+            if (!dataUrl) return;
+            document.querySelectorAll(".teacher-photo-slot").forEach(slot => {
+                slot.innerHTML = `<img src="${dataUrl}" alt="අමිල සම්පත්" class="w-full h-full object-cover">`;
+            });
+        }
+
+        try {
+            const savedPhoto = localStorage.getItem(TEACHER_STORAGE_KEY);
+            if (savedPhoto) applyTeacherPhoto(savedPhoto);
+        } catch (err) {}
+
+        document.getElementById("teacher-upload-input").addEventListener("change", (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                const dataUrl = ev.target.result;
+                applyTeacherPhoto(dataUrl);
+                try {
+                    localStorage.setItem(TEACHER_STORAGE_KEY, dataUrl);
+                    showToast("ඡායාරූපය ස්ථිරවම සුරකින ලදී!");
+                } catch (err) {
+                    showToast("ඡායාරූපය එක් කළා!");
+                }
+            };
+            reader.readAsDataURL(file);
+        });
+
+        // Web Audio API Sound Effects
+        function ensureAudio() {
+            if (!audioCtx) {
+                const Ctx = window.AudioContext || window.webkitAudioContext;
+                if (Ctx) audioCtx = new Ctx();
+            }
+            if (audioCtx && audioCtx.state === "suspended") {
+                audioCtx.resume();
+            }
+        }
+
+        function tone(freq, type, dur, delay = 0, vol = 0.18) {
+            if (!soundOn || !audioCtx) return;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
+            gain.gain.setValueAtTime(vol, audioCtx.currentTime + delay);
+            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + dur);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(audioCtx.currentTime + delay);
+            osc.stop(audioCtx.currentTime + delay + dur);
+        }
+
+        function playCorrectChime() {
+            ensureAudio();
+            tone(523.25, "sine", 0.14, 0, 0.2);
+            tone(659.25, "sine", 0.14, 0.09, 0.2);
+            tone(783.99, "sine", 0.18, 0.18, 0.2);
+            tone(1046.5, "triangle", 0.3, 0.27, 0.22);
+        }
+
+        function playCartoonBoing() {
+            ensureAudio();
+            if (!soundOn || !audioCtx) return;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = "sawtooth";
+            osc.frequency.setValueAtTime(240, audioCtx.currentTime);
+            osc.frequency.exponentialRampToValueAtTime(115, audioCtx.currentTime + 0.18);
+            osc.frequency.exponentialRampToValueAtTime(190, audioCtx.currentTime + 0.34);
+            gain.gain.setValueAtTime(0.14, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.38);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start();
+            osc.stop(audioCtx.currentTime + 0.4);
+        }
+
+        function playVictoryFanfare() {
+            ensureAudio();
+            tone(523.25, "triangle", 0.16, 0, 0.22);
+            tone(659.25, "triangle", 0.16, 0.13, 0.22);
+            tone(783.99, "triangle", 0.16, 0.26, 0.22);
+            tone(1046.5, "triangle", 0.55, 0.4, 0.25);
+        }
+
+        // CSS Confetti Burst
+        function triggerConfetti() {
+            const layer = document.getElementById("confetti-layer");
+            const colors = ["#ef4444", "#facc15", "#22c55e", "#3b82f6", "#a855f7", "#fb923c"];
+            for (let i = 0; i < 36; i++) {
+                const piece = document.createElement("div");
+                piece.className = "confetti-piece";
+                const size = 9 + Math.random() * 10;
+                piece.style.width = `${size}px`;
+                piece.style.height = `${size * 0.75}px`;
+                piece.style.left = `${Math.random() * 100}%`;
+                piece.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                piece.style.animationDuration = `${1.2 + Math.random() * 1.1}s`;
+                piece.style.animationDelay = `${Math.random() * 0.25}s`;
+                layer.appendChild(piece);
+                setTimeout(() => piece.remove(), 2600);
+            }
+        }
+
+        // Sound Toggle
+        document.getElementById("sound-toggle-btn").addEventListener("click", () => {
+            soundOn = !soundOn;
+            document.getElementById("sound-icon").textContent = soundOn ? "🔊" : "🔇";
+            document.getElementById("sound-text").textContent = soundOn ? "ශබ්දය ON" : "ශබ්දය OFF";
+            showToast(soundOn ? "ශබ්දය සක්‍රීයයි!" : "ශබ්දය අක්‍රීයයි!");
+        });
+
+        // Start Game
+        document.getElementById("start-game-btn").addEventListener("click", () => {
+            const input = document.getElementById("student-name-input");
+            const name = input.value.trim();
+            if (!name) {
+                document.getElementById("name-error").classList.remove("hidden");
+                input.focus();
+                return;
+            }
+            document.getElementById("name-error").classList.add("hidden");
+            studentName = name;
+            currentIdx = 0;
+            score = 0;
+            ensureAudio();
+
+            document.getElementById("hud-student-name").textContent = studentName;
+            document.getElementById("start-screen").classList.add("hidden");
+            document.getElementById("game-screen").classList.remove("hidden");
+            renderQuestion();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+
+        function shuffleCopy(arr) {
+            return [...arr].sort(() => Math.random() - 0.5);
+        }
+
+        function renderQuestion() {
+            const q = questions[currentIdx];
+            const box = document.getElementById("question-box");
+            box.classList.remove("wobble", "pop-in");
+            void box.offsetWidth;
+            box.classList.add("pop-in");
+
+            document.getElementById("hud-q-count").textContent = `${currentIdx + 1} / ${questions.length}`;
+            document.getElementById("hud-score").textContent = score;
+            document.getElementById("hud-progress").style.width = `${((currentIdx + 1) / questions.length) * 100}%`;
+
+            document.getElementById("q-category-badge").textContent = q.category;
+            document.getElementById("q-prompt").textContent = q.prompt;
+
+            document.getElementById("correct-banner").classList.add("hidden");
+            document.getElementById("wrong-bubble-box").classList.add("hidden");
+
+            const nextBtn = document.getElementById("next-question-btn");
+            nextBtn.classList.add("hidden");
+            nextBtn.textContent = currentIdx === questions.length - 1
+                ? "රන්වන් සහතිකය ලබාගන්න! 🏆"
+                : "ඊළඟ ප්‍රශ්නය ➡️";
+
+            const container = document.getElementById("options-container");
+            container.innerHTML = "";
+            const palette = ["bg-yellow-200", "bg-cyan-200", "bg-pink-200", "bg-lime-200"];
+
+            shuffleCopy(q.options).forEach((opt, idx) => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.textContent = opt;
+                btn.className = `cartoon-btn ${palette[idx % palette.length]} py-4 px-5 text-slate-950 font-black text-2xl cursor-pointer`;
+                btn.addEventListener("click", () => handleSelect(opt, btn, q));
+                container.appendChild(btn);
+            });
+        }
+
+        function handleSelect(choice, btn, q) {
+            const buttons = document.querySelectorAll("#options-container button");
+            buttons.forEach(b => b.disabled = true);
+
+            const box = document.getElementById("question-box");
+            if (choice === q.answer) {
+                score += 5;
+                document.getElementById("hud-score").textContent = score;
+                btn.className = "cartoon-btn bg-emerald-400 py-4 px-5 text-slate-950 font-black text-2xl";
+                document.getElementById("correct-banner").classList.remove("hidden");
+                playCorrectChime();
+                triggerConfetti();
+            } else {
+                btn.className = "cartoon-btn bg-rose-400 py-4 px-5 text-white font-black text-2xl";
+                buttons.forEach(b => {
+                    if (Number(b.textContent) === q.answer) {
+                        b.className = "cartoon-btn bg-emerald-400 py-4 px-5 text-slate-950 font-black text-2xl";
+                    }
+                });
+                box.classList.remove("wobble");
+                void box.offsetWidth;
+                box.classList.add("wobble");
+                document.getElementById("wrong-formula-text").textContent = q.formula;
+                document.getElementById("wrong-correct-val").textContent = q.answer;
+                document.getElementById("wrong-bubble-box").classList.remove("hidden");
+                playCartoonBoing();
+            }
+
+            document.getElementById("next-question-btn").classList.remove("hidden");
+        }
+
+        document.getElementById("next-question-btn").addEventListener("click", () => {
+            if (currentIdx < questions.length - 1) {
+                currentIdx++;
+                renderQuestion();
+            } else {
+                showCertificate();
+            }
+        });
+
+        function showCertificate() {
+            const pct = score;
+            let grade = "D";
+            if (pct >= 75) grade = "A";
+            else if (pct >= 65) grade = "B";
+            else if (pct >= 50) grade = "C";
+
+            document.getElementById("cert-student-name").textContent = studentName;
+            document.getElementById("cert-score").textContent = `${score} / 100`;
+            document.getElementById("cert-pct").textContent = `${pct}%`;
+            document.getElementById("cert-grade").textContent = grade;
+            document.getElementById("cert-date").textContent = new Date().toLocaleDateString("si-LK", {
+                year: "numeric", month: "long", day: "numeric"
+            });
+
+            const headerLine = "*8 ශ්‍රේණිය ගණිතය - සංඛ්‍යා රටා වික්‍රමය*\n";
+            const teacherLine = "ගුරුතුමා: අමිල සම්පත්\n";
+            const studentLine = "ශිෂ්‍යයා: " + studentName + "\n";
+            const scoreLine = "ලකුණු: " + score + " / 100 (" + pct + "%)\n";
+            const gradeLine = "ශ්‍රේණිය: " + grade;
+            lastShareMessage = headerLine + teacherLine + studentLine + scoreLine + gradeLine;
+
+            document.getElementById("game-screen").classList.add("hidden");
+            document.getElementById("results-screen").classList.remove("hidden");
+            playVictoryFanfare();
+            triggerConfetti();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        // WhatsApp Share via JS string concatenation
+        document.getElementById("whatsapp-share-btn").addEventListener("click", () => {
+            const base = "https://api.whatsapp.com/send";
+            const query = "?phone=" + TEACHER_PHONE + "&text=" + encodeURIComponent(lastShareMessage);
+            window.open(base + query, "_blank", "noopener,noreferrer");
+        });
+
+        // Copy Message
+        document.getElementById("copy-msg-btn").addEventListener("click", () => {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(lastShareMessage)
+                    .then(() => showToast("ප්‍රතිඵල පණිවිඩය Copy කළා!"))
+                    .catch(() => showToast("Copy කිරීමට නොහැකි විය."));
+            } else {
+                const ta = document.createElement("textarea");
+                ta.value = lastShareMessage;
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand("copy");
+                document.body.removeChild(ta);
+                showToast("ප්‍රතිඵල පණිවිඩය Copy කළා!");
+            }
+        });
+
+        // Print Certificate
+        document.getElementById("print-cert-btn").addEventListener("click", () => {
+            window.print();
+        });
+
+        // Play Again
+        document.getElementById("play-again-btn").addEventListener("click", () => {
+            currentIdx = 0;
+            score = 0;
+            document.getElementById("results-screen").classList.add("hidden");
+            document.getElementById("game-screen").classList.remove("hidden");
+            renderQuestion();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+    </script>
+</body>
+</html>
+```
